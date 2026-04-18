@@ -1,0 +1,36 @@
+# Rust
+/target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.directory
+
+# Local config
+config.toml
+*.log
+
+# Build artifacts
+*.exe
+*.dll
+*.dylib
+*.so
+
+# Test coverage
+*.profraw
+*.profdata
+/coverage/
+
+# Temporary
+*.tmp
+.cache/

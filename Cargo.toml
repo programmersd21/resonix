@@ -1,0 +1,62 @@
+[package]
+name = "resonix"
+version = "0.1.0"
+edition = "2021"
+authors = ["Resonix Contributors"]
+description = "A professional, keyboard-first terminal music player written in Rust"
+license = "MIT"
+repository = "https://github.com/resonix/resonix"
+
+[dependencies]
+# TUI + terminal
+ratatui       = "0.28"
+crossterm     = { version = "0.28", features = ["event-stream"] }
+
+# Audio
+rodio         = "0.19"
+symphonia     = { version = "0.5", features = ["all"] }
+
+# Async runtime (limit scope — only audio/FS threads)
+tokio         = { version = "1", features = ["rt-multi-thread", "sync", "time", "fs", "macros"] }
+
+# Library & metadata
+walkdir       = "2"
+lofty         = "0.21"
+
+# Persistence
+rusqlite      = { version = "0.31", features = ["bundled"] }
+
+# Config & serialisation
+serde         = { version = "1", features = ["derive"] }
+toml          = "0.8"
+
+# Fuzzy search
+nucleo        = "0.5"
+
+# Errors
+anyhow        = "1"
+thiserror     = "1"
+
+# Logging
+tracing               = "0.1"
+tracing-subscriber    = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender      = "0.2"
+
+# Misc
+crossbeam-channel = "0.5"
+parking_lot       = "0.12"
+dirs              = "5"
+unicode-width     = "0.1"
+
+[dev-dependencies]
+tempfile      = "3"
+mockall       = "0.13"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
